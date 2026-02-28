@@ -1,0 +1,317 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================
+   NEXUS — Terminal Theme
+   ======================== */
+
+:root {
+  --bg-primary:    #080c10;
+  --bg-surface:    #0d1117;
+  --bg-elevated:   #111923;
+  --border:        #1a2332;
+  --border-bright: #243346;
+  --neon-green:    #00ff88;
+  --neon-cyan:     #00e5ff;
+  --neon-yellow:   #ffdd57;
+  --neon-red:      #ff4757;
+  --neon-orange:   #ff6b35;
+  --text-primary:  #e8f4fd;
+  --text-muted:    #5a7a9a;
+  --text-dim:      #3a5a7a;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-green);
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 255, 136, 0.2);
+  color: var(--neon-green);
+}
+
+/* ========================
+   TERMINAL COMPONENTS
+   ======================== */
+
+.terminal-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.terminal-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+  opacity: 0.4;
+}
+
+.terminal-header {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 12px 16px 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terminal-header::before {
+  content: '▶';
+  color: var(--neon-green);
+  font-size: 8px;
+}
+
+.neon-text-green  { color: var(--neon-green);  text-shadow: 0 0 10px var(--neon-green); }
+.neon-text-cyan   { color: var(--neon-cyan);   text-shadow: 0 0 10px var(--neon-cyan); }
+.neon-text-red    { color: var(--neon-red);    text-shadow: 0 0 10px var(--neon-red); }
+.neon-text-yellow { color: var(--neon-yellow); text-shadow: 0 0 10px var(--neon-yellow); }
+.neon-text-orange { color: var(--neon-orange); text-shadow: 0 0 10px var(--neon-orange); }
+
+/* Pulsing dot indicator */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse-dot 2s infinite;
+}
+
+.status-dot.green  { background: var(--neon-green); box-shadow: 0 0 6px var(--neon-green); }
+.status-dot.red    { background: var(--neon-red);   box-shadow: 0 0 6px var(--neon-red); }
+.status-dot.yellow { background: var(--neon-yellow);box-shadow: 0 0 6px var(--neon-yellow); }
+.status-dot.cyan   { background: var(--neon-cyan);  box-shadow: 0 0 6px var(--neon-cyan); }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.8); }
+}
+
+/* Confidence bar */
+.confidence-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Agent vote chip */
+.vote-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vote-chip.buy  { background: rgba(0,255,136,0.12); color: var(--neon-green); border: 1px solid rgba(0,255,136,0.3); }
+.vote-chip.sell { background: rgba(255,71,87,0.12);  color: var(--neon-red);   border: 1px solid rgba(255,71,87,0.3); }
+.vote-chip.hold { background: rgba(255,221,87,0.12); color: var(--neon-yellow);border: 1px solid rgba(255,221,87,0.3);}
+.vote-chip.wait { background: rgba(0,229,255,0.12);  color: var(--neon-cyan);  border: 1px solid rgba(0,229,255,0.3); }
+
+/* Glitch effect for logo */
+.logo-glitch {
+  position: relative;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+}
+
+.logo-glitch::before,
+.logo-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.logo-glitch::before {
+  color: var(--neon-cyan);
+  animation: glitch-1 4s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+}
+
+.logo-glitch::after {
+  color: var(--neon-red);
+  animation: glitch-2 4s infinite;
+  clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-1 {
+  0%, 90%, 100% { transform: translate(0); }
+  92%           { transform: translate(-2px, 1px); }
+  94%           { transform: translate(2px, -1px); }
+  96%           { transform: translate(-1px, 0); }
+}
+
+@keyframes glitch-2 {
+  0%, 90%, 100% { transform: translate(0); }
+  91%           { transform: translate(2px, -1px); }
+  93%           { transform: translate(-2px, 1px); }
+  95%           { transform: translate(1px, 0); }
+}
+
+/* Grid background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Scanning line effect */
+.scan-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+  opacity: 0.15;
+  animation: scan 6s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes scan {
+  0%   { top: 0; }
+  100% { top: 100vh; }
+}
+
+/* Number ticker */
+.ticker-up   { color: var(--neon-green); }
+.ticker-down { color: var(--neon-red); }
+.ticker-flat { color: var(--text-muted); }
+
+/* CRT overlay */
+.crt::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Search input */
+.nexus-input {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.nexus-input:focus {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 0 1px rgba(0,255,136,0.2), inset 0 0 20px rgba(0,255,136,0.02);
+}
+
+.nexus-input::placeholder {
+  color: var(--text-dim);
+}
+
+/* Animated counter */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.count-animate {
+  animation: countUp 0.3s ease-out;
+}
+
+/* Tag/badge */
+.nexus-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+/* Blockchain hash display */
+.hash-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Typewriter cursor */
+.cursor-blink::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  color: var(--neon-green);
+  margin-left: 1px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}

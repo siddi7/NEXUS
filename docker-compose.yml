@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  nexus:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - CRYPTOPANIC_API_KEY=${CRYPTOPANIC_API_KEY}
+      - CONTRACT_ADDRESS=${CONTRACT_ADDRESS}
+      - NEXT_PUBLIC_CONTRACT_ADDRESS=${NEXT_PUBLIC_CONTRACT_ADDRESS}
+      - BSC_TESTNET_RPC=${BSC_TESTNET_RPC}
+      - PRIVATE_KEY=${PRIVATE_KEY}
+    restart: unless-stopped
