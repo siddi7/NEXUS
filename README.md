@@ -51,6 +51,7 @@ CONTRACT_ADDRESS=        # From Remix after deploying DecisionLogger.sol
 NEXT_PUBLIC_CONTRACT_ADDRESS=  # Same as above
 BSC_TESTNET_RPC=https://data-seed-prebsc-1-s1.binance.org:8545/
 PRIVATE_KEY=             # MetaMask export (testnet only)
+NEXUS_ENABLE_TESTNET_LOGGING=false
 ```
 
 ## Smart Contract

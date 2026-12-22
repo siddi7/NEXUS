@@ -74,7 +74,7 @@ export interface LiquidityIntelligence {
 // price data, volatility, and momentum indicators
 // ============================================================
 
-export function regimeClassifierAgent(priceData: PriceData, klines?: number[][]): RegimeAnalysis {
+export function regimeClassifierAgent(priceData: PriceData): RegimeAnalysis {
   const pct  = priceData.priceChangePercent
   const high = priceData.high24h
   const low  = priceData.low24h
@@ -276,7 +276,6 @@ function fallbackCounterfactual(
   regime: MarketRegime,
   currentVote: AgentVote
 ): CounterfactualAnalysis {
-  const pct = priceData.priceChangePercent
   const isBullRegime = ['TRENDING_UP', 'CALM'].includes(regime)
 
   const scenarios: CounterfactualScenario[] = [
@@ -334,8 +333,7 @@ function fallbackCounterfactual(
 export function riskScorerAgent(
   priceData: PriceData,
   regime: MarketRegime,
-  newsSignalConfidence: number,
-  consensusConfidence: number
+  newsSignalConfidence: number
 ): RiskScore {
   const pct      = priceData.priceChangePercent
   const high     = priceData.high24h

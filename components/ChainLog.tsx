@@ -2,7 +2,6 @@
 
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link2, ExternalLink, CheckCircle } from 'lucide-react'
-import { useState, useEffect } from 'react'
 
 interface ChainEntry {
   id: number
@@ -18,11 +17,6 @@ interface ChainLogProps {
 }
 
 export default function ChainLog({ entries }: ChainLogProps) {
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => { setMounted(true) }, [])
-
-  const display = entries.length > 0 ? entries : MOCK_ENTRIES
-
   return (
     <div className="terminal-panel h-full">
       <div className="terminal-header">
@@ -37,15 +31,16 @@ export default function ChainLog({ entries }: ChainLogProps) {
         <div className="bg-yellow-500/5 border border-yellow-500/15 rounded p-2.5 mb-3">
           <div className="font-mono text-[10px] text-yellow-400 mb-1">IMMUTABLE AUDIT TRAIL</div>
           <div className="font-mono text-[10px] text-text-muted leading-relaxed">
-            Every NEXUS decision is permanently written to BNB Chain. Zero custody, full transparency.
+            Confirmed decisions appear here when testnet logging is configured.
           </div>
         </div>
 
         <div className="space-y-1.5">
+          {entries.length === 0 && <p className="text-xs text-text-muted">No confirmed transactions yet.</p>}
           <AnimatePresence>
-            {display.map((entry, i) => {
+            {entries.map((entry, i) => {
               const voteColor = { BUY: '#00ff88', SELL: '#ff4757', HOLD: '#ffdd57', WAIT: '#00e5ff' }[entry.action] || '#00ff88'
-              const isReal = entry.txHash && entry.txHash.length > 10 && !entry.txHash.includes('undefined')
+              const isReal = /^0x[0-9a-f]{64}$/i.test(entry.txHash)
 
               return (
                 <motion.div
@@ -78,7 +73,7 @@ export default function ChainLog({ entries }: ChainLogProps) {
                     <div className="hash-text text-text-dim" style={{ fontSize: '10px', maxWidth: '60%' }}>
                       {isReal
                         ? `${entry.txHash.substring(0, 8)}...${entry.txHash.substring(entry.txHash.length - 6)}`
-                        : 'Contract verified on BSC'}
+                        : 'Transaction link unavailable'}
                     </div>
 
                     {isReal && (
@@ -93,9 +88,8 @@ export default function ChainLog({ entries }: ChainLogProps) {
                     )}
                   </div>
 
-                  {/* suppressHydrationWarning prevents the time mismatch error */}
-                  <div className="font-mono text-[10px] text-text-dim mt-1" suppressHydrationWarning>
-                    {mounted ? formatTime(entry.timestamp) : ''}
+                  <div className="font-mono text-[10px] text-text-dim mt-1">
+                    {formatTime(entry.timestamp)}
                   </div>
                 </motion.div>
               )
@@ -120,9 +114,3 @@ function formatTime(d: Date): string {
   if (!d || !(d instanceof Date)) return ''
   return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
 }
-
-const MOCK_ENTRIES: ChainEntry[] = [
-  { id: 1, asset: 'BNB', action: 'BUY',  confidence: 78, txHash: '0xabc123...def456', timestamp: new Date(Date.now() - 60000) },
-  { id: 2, asset: 'BTC', action: 'HOLD', confidence: 65, txHash: '0xdef456...abc789', timestamp: new Date(Date.now() - 120000) },
-  { id: 3, asset: 'ETH', action: 'BUY',  confidence: 72, txHash: '0x789abc...123def', timestamp: new Date(Date.now() - 180000) },
-]

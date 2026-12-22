@@ -46,6 +46,7 @@ export interface ConsensusDecision {
 
 export interface PriceData {
   symbol: string
+  source: 'live' | 'demo'
   price: number
   priceChange: number
   priceChangePercent: number
@@ -66,6 +67,7 @@ export async function fetchMarketData(symbol: string): Promise<PriceData | null>
     const d = await res.json()
     return {
       symbol:             symbol.toUpperCase(),
+      source:             'live',
       price:              parseFloat(d.lastPrice),
       priceChange:        parseFloat(d.priceChange),
       priceChangePercent: parseFloat(d.priceChangePercent),
@@ -545,6 +547,7 @@ function getMockPriceData(symbol: string): PriceData {
 
   return {
     symbol:             symbol.toUpperCase(),
+    source:             'demo',
     price:              base * (1 + pct / 100),
     priceChange:        base * pct / 100,
     priceChangePercent: pct,
@@ -580,7 +583,7 @@ function generateMockKlines(limit: number): number[][] {
     const close = open * (1 + (Math.random() - 0.5) * 0.02)
     const high  = Math.max(open, close) * (1 + Math.random() * 0.01)
     const low   = Math.min(open, close) * (1 - Math.random() * 0.01)
-    klines.push([now - (limit - i) * 3600000, open, high, low, close, '1000000'])
+    klines.push([now - (limit - i) * 3600000, open, high, low, close, 1000000])
     price = close
   }
   return klines

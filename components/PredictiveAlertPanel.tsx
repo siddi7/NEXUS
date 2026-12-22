@@ -42,9 +42,12 @@ export default function PredictiveAlertPanel({ activeAsset }: PredictiveAlertPan
   }, [activeAsset])
 
   useEffect(() => {
-    scanForAlerts(activeAsset)
+    const initialScan = setTimeout(() => scanForAlerts(activeAsset), 0)
     const interval = setInterval(() => scanForAlerts(activeAsset), 90_000) // every 90s
-    return () => clearInterval(interval)
+    return () => {
+      clearTimeout(initialScan)
+      clearInterval(interval)
+    }
   }, [activeAsset, scanForAlerts])
 
   const criticalCount = alerts.filter(a => a.severity === 'CRITICAL' || a.severity === 'HIGH').length
