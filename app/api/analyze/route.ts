@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
     // ── Step 4: Run 3 new agents in parallel ────────────────
     const [counterfactual, riskScore, liquidityIntel] = await Promise.all([
       counterfactualEngine(symbol, priceData, regimeAnalysis.regime, marketSignal.vote),
-      Promise.resolve(riskScorerAgent(priceData, regimeAnalysis.regime, newsSignal.confidence, marketSignal.confidence)),
+      Promise.resolve(riskScorerAgent(priceData, regimeAnalysis.regime, newsSignal.confidence)),
       liquidityIntelligenceAgent(symbol, priceData, news),
     ])
 
@@ -65,12 +65,12 @@ export async function POST(req: NextRequest) {
     const decision = buildConsensus(symbol, allSignals)
 
     // ── Step 8: On-chain log ─────────────────────────────────
-    const chainResult = await writeDecisionToChain(
+    const chainResult = priceData.source === 'live' ? await writeDecisionToChain(
       decision.asset,
       decision.action,
       decision.confidence,
       decision.reason.substring(0, 100)
-    )
+    ) : null
 
     return NextResponse.json({
       success:        true,
@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error('NEXUS v2 analyze error:', error)
     return NextResponse.json(
-      { error: 'Analysis failed', details: String(error) },
+      { error: 'Analysis failed' },
       { status: 500 }
     )
   }

@@ -1,8 +1,8 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Search, TrendingUp, TrendingDown, Minus, AlertTriangle, Loader } from 'lucide-react'
+import { Search, TrendingUp, TrendingDown, AlertTriangle, Loader } from 'lucide-react'
 
 interface Recommendation {
   verdict:   'PROFITABLE' | 'RISKY' | 'NEUTRAL' | 'AVOID'
@@ -14,6 +14,7 @@ interface Recommendation {
 
 interface PriceData {
   symbol:             string
+  source:             'live' | 'demo'
   price:              number
   priceChangePercent: number
   high24h:            number
@@ -184,6 +185,7 @@ function SearchResultCard({ result }: { result: SearchResult }) {
         <div className="flex items-start justify-between">
           <div>
             <div className="font-display text-lg font-bold text-text-primary">{result.symbol}</div>
+            {p.source === 'demo' && <div className="text-xs text-text-muted">Uses demo prices</div>}
             <div className="font-mono text-xl font-bold text-neon-green">
               ${p.price >= 1000
                 ? p.price.toLocaleString('en-US', { maximumFractionDigits: 0 })

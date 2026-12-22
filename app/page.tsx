@@ -60,7 +60,7 @@ export default function NexusDashboard() {
         }
 
         // Trigger alert if strong signal
-        if (data.decision.confidence > 75) {
+        if (data.priceData?.source === 'live' && data.decision.confidence > 75) {
           const msg = `⚡ NEXUS: ${data.decision.action} signal on ${data.decision.asset} — ${data.decision.confidence}% confidence`
           setAlertQueue(prev => [msg, ...prev].slice(0, 5))
           triggerBrowserNotification(msg)
@@ -85,14 +85,18 @@ export default function NexusDashboard() {
 
   // Initial load
   useEffect(() => {
-    fetchPrices()
+    const initialFetch = setTimeout(fetchPrices, 0)
     const priceInterval = setInterval(fetchPrices, 30_000)
-    return () => clearInterval(priceInterval)
+    return () => {
+      clearTimeout(initialFetch)
+      clearInterval(priceInterval)
+    }
   }, [fetchPrices])
 
   // First analysis on load
   useEffect(() => {
-    runAnalysis('BNB')
+    const initialAnalysis = setTimeout(() => runAnalysis('BNB'), 0)
+    return () => clearTimeout(initialAnalysis)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -217,6 +221,7 @@ function triggerBrowserNotification(message: string) {
 
 interface PriceData {
   symbol: string
+  source: 'live' | 'demo'
   price: number
   priceChangePercent: number
 }

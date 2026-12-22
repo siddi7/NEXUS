@@ -34,6 +34,7 @@ export async function writeDecisionToChain(
   confidence: number,
   reason:     string
 ): Promise<{ txHash: string; decisionId: string } | null> {
+  if (process.env.NEXUS_ENABLE_TESTNET_LOGGING !== 'true') return null
   try {
     const privateKey       = process.env.PRIVATE_KEY
     const contractAddress  = process.env.CONTRACT_ADDRESS

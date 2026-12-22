@@ -57,9 +57,7 @@ export interface PriceData {
 export function generatePredictiveAlerts(
   asset:        string,
   current:      PriceData,
-  previous?:    PriceData,  // last known snapshot (15-30 min ago)
-  newsScore?:   number,     // 0-100 from news agent
-  regimeLabel?: string
+  previous?:    PriceData  // last known snapshot (15-30 min ago)
 ): PredictiveAlert[] {
   const alerts: PredictiveAlert[] = []
   const price  = current.price
@@ -181,7 +179,6 @@ export function generatePredictiveAlerts(
   // Sharp decline, volume rising, near support — but support may break
   const sharpDrop      = pct < -5
   const highDropVolume = vol > 60_000_000
-  const nearSupport    = (price - low) / (high - low) < 0.20
 
   if (sharpDrop && highDropVolume && !nearLow) {
     alerts.push({

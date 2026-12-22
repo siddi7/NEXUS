@@ -5,6 +5,7 @@ import { TrendingUp, TrendingDown, Minus } from 'lucide-react'
 
 interface PriceData {
   symbol: string
+  source?: 'live' | 'demo'
   price: number
   priceChangePercent: number
   high24h?: number
@@ -18,6 +19,7 @@ interface PriceTickerProps {
 
 export default function PriceTicker({ prices }: PriceTickerProps) {
   const displayPrices = prices.length > 0 ? prices : MOCK_PRICES
+  const hasDemoPrices = prices.length === 0 || prices.some((price) => price.source === 'demo')
 
   return (
     <div className="border-b border-terminal-border bg-terminal-bg/50 overflow-hidden">
@@ -25,7 +27,9 @@ export default function PriceTicker({ prices }: PriceTickerProps) {
         {/* LIVE label */}
         <div className="flex items-center gap-2 px-4 border-r border-terminal-border bg-neon-green/5 flex-shrink-0">
           <span className="status-dot green" />
-          <span className="font-mono text-[10px] font-bold text-neon-green tracking-widest">LIVE</span>
+          <span className="font-mono text-[10px] font-bold text-neon-green tracking-widest">
+            {hasDemoPrices ? 'INCLUDES DEMO PRICES' : 'LIVE'}
+          </span>
         </div>
 
         {/* Price cards */}
@@ -41,7 +45,9 @@ export default function PriceTicker({ prices }: PriceTickerProps) {
                 className="flex items-center gap-3 px-5 py-2.5 border-r border-terminal-border hover:bg-white/[0.02] transition-colors cursor-default flex-shrink-0"
               >
                 <div>
-                  <div className="font-mono text-xs font-bold text-text-primary">{p.symbol}</div>
+                  <div className="font-mono text-xs font-bold text-text-primary">
+                    {p.symbol}{(prices.length === 0 || p.source === 'demo') && ' · Demo'}
+                  </div>
                   <div className={`font-mono text-xs font-semibold ${up ? 'ticker-up' : down ? 'ticker-down' : 'ticker-flat'}`}>
                     ${formatPrice(p.price)}
                   </div>
